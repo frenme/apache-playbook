@@ -1,0 +1,5 @@
+---
+site_name: demo
+site_domain: demo.local
+app_user: student
+app_group: student
