@@ -2,6 +2,5 @@
 - name: web server
   hosts: web
   become: yes
-  tasks:
-    - name: ping
-      ping:
+  roles:
+    - webserver
