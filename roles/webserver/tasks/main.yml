@@ -4,3 +4,27 @@
     name: apache2
     state: present
     update_cache: yes
+
+- name: enable rewrite
+  command: a2enmod rewrite
+  args:
+    creates: /etc/apache2/mods-enabled/rewrite.load
+  notify: reload apache
+
+- name: write vhost
+  template:
+    src: vhost.conf.j2
+    dest: "/etc/apache2/sites-available/{{ site_name }}.conf"
+  notify: reload apache
+
+- name: enable site
+  command: "a2ensite {{ site_name }}"
+  args:
+    creates: "/etc/apache2/sites-enabled/{{ site_name }}.conf"
+  notify: reload apache
+
+- name: start apache
+  service:
+    name: apache2
+    state: started
+    enabled: yes

@@ -1,0 +1,10 @@
+<VirtualHost *:80>
+    ServerName {{ site_domain }}
+    DocumentRoot /var/www/{{ site_name }}
+    ErrorLog ${APACHE_LOG_DIR}/{{ site_name }}-error.log
+    CustomLog ${APACHE_LOG_DIR}/{{ site_name }}-access.log combined
+    <Directory /var/www/{{ site_name }}>
+        AllowOverride None
+        Require all granted
+    </Directory>
+</VirtualHost>
