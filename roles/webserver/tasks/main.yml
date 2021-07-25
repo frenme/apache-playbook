@@ -5,6 +5,26 @@
     state: present
     update_cache: yes
 
+- name: create group
+  group:
+    name: "{{ app_group }}"
+    state: present
+
+- name: create user
+  user:
+    name: "{{ app_user }}"
+    group: "{{ app_group }}"
+    shell: /bin/bash
+    create_home: yes
+
+- name: make site root
+  file:
+    path: "/var/www/{{ site_name }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_group }}"
+    mode: "0755"
+
 - name: enable rewrite
   command: a2enmod rewrite
   args:
