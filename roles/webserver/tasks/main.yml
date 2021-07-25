@@ -43,6 +43,21 @@
     creates: "/etc/apache2/sites-enabled/{{ site_name }}.conf"
   notify: reload apache
 
+
+- name: write home page
+  template:
+    src: index.html.j2
+    dest: "/var/www/{{ site_name }}/index.html"
+    owner: "{{ app_user }}"
+    group: "{{ app_group }}"
+    mode: "0644"
+
+- name: disable default site
+  command: a2dissite 000-default
+  args:
+    removes: /etc/apache2/sites-enabled/000-default.conf
+  notify: reload apache
+
 - name: start apache
   service:
     name: apache2
